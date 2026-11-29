@@ -2,6 +2,8 @@
 
 namespace Splicewire\Composition\Music\Augmentation;
 
+use Schemastud\DataSchemas\Attributes\Title;
+use Schemastud\DataSchemas\Contracts\ProvidesEnumLabel;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 /**
@@ -15,8 +17,8 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
  * `binding_absent` and `binding_inactive` belong to both: refused at entry, and failed when the job's re-check at
  * start finds the binding gone or no longer active.
  */
-#[TypeScript]
-enum AugmentationErrorCode: string
+#[TypeScript, Title('Augmentation error')]
+enum AugmentationErrorCode: string implements ProvidesEnumLabel
 {
     // Op entry and run time (the job re-check).
     case BindingAbsent = 'binding_absent';
@@ -36,6 +38,26 @@ enum AugmentationErrorCode: string
     case StageFailed = 'stage_failed';
     case MandatoryVerdict = 'mandatory_verdict';
     case TimedOut = 'timed_out';
+
+    /** The case's rendered label (launch 291, APP-09b): what a host shows for this option instead of its backing value. */
+    public function label(): string
+    {
+        return match ($this) {
+            self::BindingAbsent => 'Binding absent',
+            self::BindingInactive => 'Binding inactive',
+            self::BudgetExceeded => 'Budget exceeded',
+            self::Stale => 'Stale',
+            self::BindingChanged => 'Binding changed',
+            self::BindingStale => 'Binding stale',
+            self::ArrangerRefused => 'Arranger refused',
+            self::ArrangerRejectedSignature => 'Arranger rejected the signature',
+            self::ArrangerInvalidResult => 'Arranger returned an invalid result',
+            self::ArrangerUnreachable => 'Arranger unreachable',
+            self::StageFailed => 'Stage failed',
+            self::MandatoryVerdict => 'Mandatory verdict',
+            self::TimedOut => 'Timed out',
+        };
+    }
 
     /** True when the augment `POST` may refuse with this code (422; no run is created). */
     public function atOpEntry(): bool
