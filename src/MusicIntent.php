@@ -55,7 +55,7 @@ class MusicIntent extends Data implements SchemaIdentity
         public string $meter = '4/4',
 
         #[Title('Feel')]
-        #[Description('Named vibe biasing density/tempo (Arranger Feel::fromArray).')]
+        #[Description('Optional named vibe, e.g. "anthemic", "laid-back". Read as the one-shot bank descriptor and as the generative render\'s vendor style tags; omit → each reader\'s default.')]
         public string|Optional $feel = new Optional,
 
         #[Title('Seed')]
