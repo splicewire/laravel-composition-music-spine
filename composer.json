@@ -12,7 +12,7 @@
         "audio",
         "analysis"
     ],
-    "license": "proprietary",
+    "license": "MIT",
     "authors": [
         {
             "name": "Stephen Rushing",
